@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include <stdint.h>
+#include "gsleep.c"
+#include "clear.c"
+
+typedef struct {
+    uint64_t state;
+} RNG;
+//THIS STORES INFORMATION THAT THE GENERATOR CREATES
+
+void rn_init(RNG * rng, uint64_t seed) {
+    rng->state = seed;
+    if (rng->state == 0) {
+	rng->state = 1;
+    }
+}
+//A STATE OF ZERO IS PROBLAMATIC, THIS PREVENTS IT BY SWITCHING TO 1
+
+//state = (state * multiplier + increment) % modulus
+//MULTUPLIER: controls how the previous number is transformed
+//INCREMENT: adds variation
+//MODULUS: limits the max size (if you don't... poor CPU, man)
+
+uint64_t rng_next(RNG *rng) {
+    //these are magic numbers, chosen for decen distrib
+    const uint64_t multiplier = 6364136223846793005ULL;
+    const uint64_t increment = 1442695040888963407ULL;
+
+    /*this is the actual random calculation.. jesus christ
+     * 30 something lines and we aren't done...
+     *
+     * if multuplication goes past 64bits, extras are discarded
+     * natural wrap around*/
+
+    rng->state = rng->state * multiplier + increment;
+    return rng->state;
+}
+
+
+int random_int(RNG *rng, int minimum, int maximum) {
+    uint64_t random = rng_next(rng);
+    //random 64bit int
+
+    uint64_t range = (maximum - minimum) + 1;
+    return minimum + (random % range);
+}
+
+
+int main(void) {
+    RNG rng; //create the object
+    
+    //seed the gen
+    rng_init(&rng, time(NULL));
+    int testnum = random_int(&rng, 1, 5);
+    printf("TEST NUMBER: %d\n", testnum);
+
+    clear();
+    puts("ROULETTE");
+    gsleep(2);
+    puts("VERSION: BETA [00.00.00");
+    gsleep(5);
+    clear();
+}
