@@ -8,7 +8,7 @@ typedef struct {
 } RNG;
 //THIS STORES INFORMATION THAT THE GENERATOR CREATES
 
-void rn_init(RNG * rng, uint64_t seed) {
+void rng_init(RNG * rng, uint64_t seed) {
     rng->state = seed;
     if (rng->state == 0) {
 	rng->state = 1;
@@ -53,11 +53,12 @@ int main(void) {
     rng_init(&rng, time(NULL));
     int testnum = random_int(&rng, 1, 5);
     printf("TEST NUMBER: %d\n", testnum);
-
+    
+    gsleep(2);
     clear();
     puts("ROULETTE");
     gsleep(2);
-    puts("VERSION: BETA [00.00.00");
+    puts("VERSION: BETA [00.00.00]");
     gsleep(5);
     clear();
 }
