@@ -61,4 +61,6 @@ int main(void) {
     puts("VERSION: BETA [00.00.00]");
     gsleep(5);
     clear();
+    
+    return 0;
 }
