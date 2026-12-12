@@ -70,7 +70,7 @@ int main(void) {
 
 	if (choice == 1) {
 	    int difficulty;
-	    puts("1. EASY | 2. MEDIUM | 3. HARD");
+	    puts("1. EASY [0-2] | 2. MEDIUM [0-10] | 3. HARD [0-1K] | 4. IMPOSSIBLE [0-1M]");
 	    scanf("%d", &difficulty);
 
 	    if (difficulty == 1) {
@@ -124,9 +124,26 @@ int main(void) {
 		    clear();
 		    puts("YOU LOST!");
 		}
+	    } else if (difficulty == 4) {
+		rng_init(&rng, time(NULL));
+		int computer_choice = random_int(&rng, 1, 1000000);
+		//change the computer_choice lower when debugging
+		puts("\nZERO <-> ONE-MILLION!");
+		printf("GUESS: ");
+		int guess;
+		scanf("%d", &guess);
+
+		if (guess == computer_choice) {
+		    clear();
+		    puts("YOU WIN!");
+		    break;
+		} else {
+		    clear();
+		    puts("YOU LOST!");
+		}
 	    } else {
 		clear();
-		puts("INVALID!");
+		puts("INVALID.");
 	    }
 	} else if (choice == 2) {
 	    clear();
