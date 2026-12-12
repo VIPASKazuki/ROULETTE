@@ -56,9 +56,9 @@ int main(void) {
     
     gsleep(2);
     clear();
-    puts("ROULETTE");
+    puts("KAZUKI'S ROULETTE");
     gsleep(2);
-    puts("VERSION: BETA [00.00.00]");
+    puts("VERSION: 01.00.00");
     gsleep(5);
     clear();
 
@@ -69,22 +69,65 @@ int main(void) {
 	scanf("%d", &choice);
 
 	if (choice == 1) {
-	    rng_init(&rng, time(NULL));
-	    int computer_choice = random_int(&rng, 1, 10);
-	    //change the computer_choice lower when debugging
-	    puts("\nZERO <-> TEN!");
-	    printf("GUESS: ");
-	    int guess;
-	    scanf("%d", &guess);
+	    int difficulty;
+	    puts("1. EASY | 2. MEDIUM | 3. HARD");
+	    scanf("%d", &difficulty);
 
-	   if (guess == computer_choice) {
+	    if (difficulty == 1) {
+		rng_init(&rng, time(NULL));
+		int computer_choice = random_int(&rng, 1, 2);
+	        //change the computer_choice lower when debugging
+		puts("\nZERO <-> TWO!");
+		printf("GUESS: ");
+	        int guess;
+		scanf("%d", &guess);
+
+		if (guess == computer_choice) {
 		   clear();
 		   puts("YOU WIN!");
 		   break;
-	   } else {
+		} else {
 		   clear();
 		   puts("YOU LOST!");
-	   }
+		}
+	    } else if (difficulty == 2) {
+		rng_init(&rng, time(NULL));
+		int computer_choice = random_int(&rng, 1, 10);
+		//change the computer_choice lower when debugging
+		puts("\nZERO <-> TEN!");
+		printf("GUESS: ");
+		int guess;
+		scanf("%d", &guess);
+
+		if (guess == computer_choice) {
+		    clear();
+		    puts("YOU WIN!");
+		    break;
+		} else {
+		    clear();
+		    puts("YOU LOST !");
+		}
+	    } else if (difficulty == 3) {
+		rng_init(&rng, time(NULL));
+		int computer_choice = random_int(&rng, 1, 1000);
+		//change the computer_choice lower when debugging
+		puts("\nZERO <-> ONE-THOUSAND!");
+		printf("GUESS: ");
+		int guess;
+		scanf("%d", &guess);
+
+		if (guess == computer_choice) {
+		    clear();
+		    puts("YOU WIN!");
+		    break;
+		} else {
+		    clear();
+		    puts("YOU LOST!");
+		}
+	    } else {
+		clear();
+		puts("INVALID!");
+	    }
 	} else if (choice == 2) {
 	    clear();
 	    puts("GOODBYE!");
