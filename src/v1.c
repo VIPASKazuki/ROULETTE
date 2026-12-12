@@ -70,12 +70,12 @@ int main(void) {
 
 	if (choice == 1) {
 	    int difficulty;
-	    puts("1. EASY [0-2] | 2. MEDIUM [0-10] | 3. HARD [0-1K] | 4. IMPOSSIBLE [0-1M]");
+	    puts("0. EGO BOOSTER | 1. EASY [0-2] | 2. MEDIUM [0-10] | 3. HARD [0-1K] | 4. IMPOSSIBLE [0-1M]");
 	    scanf("%d", &difficulty);
 
 	    if (difficulty == 1) {
 		rng_init(&rng, time(NULL));
-		int computer_choice = random_int(&rng, 1, 2);
+		int computer_choice = random_int(&rng, 0, 2);
 	        //change the computer_choice lower when debugging
 		puts("\nZERO <-> TWO!");
 		printf("GUESS: ");
@@ -92,7 +92,7 @@ int main(void) {
 		}
 	    } else if (difficulty == 2) {
 		rng_init(&rng, time(NULL));
-		int computer_choice = random_int(&rng, 1, 10);
+		int computer_choice = random_int(&rng, 0, 10);
 		//change the computer_choice lower when debugging
 		puts("\nZERO <-> TEN!");
 		printf("GUESS: ");
@@ -109,7 +109,7 @@ int main(void) {
 		}
 	    } else if (difficulty == 3) {
 		rng_init(&rng, time(NULL));
-		int computer_choice = random_int(&rng, 1, 1000);
+		int computer_choice = random_int(&rng, 0, 1000);
 		//change the computer_choice lower when debugging
 		puts("\nZERO <-> ONE-THOUSAND!");
 		printf("GUESS: ");
@@ -126,7 +126,7 @@ int main(void) {
 		}
 	    } else if (difficulty == 4) {
 		rng_init(&rng, time(NULL));
-		int computer_choice = random_int(&rng, 1, 1000000);
+		int computer_choice = random_int(&rng, 0, 1000000);
 		//change the computer_choice lower when debugging
 		puts("\nZERO <-> ONE-MILLION!");
 		printf("GUESS: ");
@@ -141,9 +141,22 @@ int main(void) {
 		    clear();
 		    puts("YOU LOST!");
 		}
+	    } else if (difficulty == 0) {
+		int computer_choice = 0;
+		int guess;
+		printf("\nGUESS: ");
+		scanf("%d", &guess);
+
+		if (guess == computer_choice) {
+		    clear();
+		    puts("YOU WINI! Ready to play the actual game?");
+		} else {
+		    clear();
+		    puts("HOW DID YOU LOSE??");
+		}
 	    } else {
 		clear();
-		puts("INVALID.");
+		puts("INVALID INPUT.");
 	    }
 	} else if (choice == 2) {
 	    clear();
