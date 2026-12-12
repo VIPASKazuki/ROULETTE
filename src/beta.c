@@ -61,6 +61,37 @@ int main(void) {
     puts("VERSION: BETA [00.00.00]");
     gsleep(5);
     clear();
-    
+
+    while (1) {
+	puts("1. GUESS | 2. EXIT");
+        int choice;
+	printf("INPUT: ");
+	scanf("%d", &choice);
+
+	if (choice == 1) {
+	    rng_init(&rng, time(NULL));
+	    int computer_choice = random_int(&rng, 1, 10);
+	    //change the computer_choice lower when debugging
+	    puts("\nZERO <-> TEN!");
+	    printf("GUESS: ");
+	    int guess;
+	    scanf("%d", &guess);
+
+	   if (guess == computer_choice) {
+		   clear();
+		   puts("YOU WIN!");
+		   break;
+	   } else {
+		   clear();
+		   puts("YOU LOST!");
+	   }
+	} else if (choice == 2) {
+	    clear();
+	    puts("GOODBYE!");
+	    break;
+	} else {
+	    puts("INVALID INPUT!");
+	}
+    }
     return 0;
 }
